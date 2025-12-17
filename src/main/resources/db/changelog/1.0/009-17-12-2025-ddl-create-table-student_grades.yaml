@@ -1,0 +1,47 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1230_1712_2025
+      author: David Sigalov
+      changes:
+        - createTable:
+            tableName: student_grades
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: enrollment_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: grade_value
+                  type: numeric(5,2)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: grade_type
+                  type: varchar(30)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: comment
+                  type: varchar(1000)
+                  constraints:
+                    nullable: true
+              - column:
+                  name: graded_at
+                  type: timestamptz
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_student_grade_enrollment
+            baseTableName: student_grades
+            baseColumnNames: enrollment_id
+            referencedTableName: enrollments
+            referencedColumnNames: id
+            onDelete: CASCADE

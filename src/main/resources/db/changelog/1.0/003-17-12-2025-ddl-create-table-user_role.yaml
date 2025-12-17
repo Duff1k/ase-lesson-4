@@ -1,0 +1,36 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1120_1712_2025
+      author: David Sigalov
+      changes:
+        - createTable:
+            tableName: user_role
+            columns:
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: role_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: user_role
+            columnNames: user_id, role_id
+            constraintName: pk_user_role
+        - addForeignKeyConstraint:
+            constraintName: fk_user_role_user
+            baseTableName: user_role
+            baseColumnNames: user_id
+            referencedTableName: user_info
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            constraintName: fk_user_role_role
+            baseTableName: user_role
+            baseColumnNames: role_id
+            referencedTableName: role_info
+            referencedColumnNames: id
+            onDelete: RESTRICT

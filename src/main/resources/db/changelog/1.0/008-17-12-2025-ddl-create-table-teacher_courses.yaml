@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1210_1712_2025
+      author: David Sigalov
+      changes:
+        - createTable:
+            tableName: teacher_courses
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: teacher_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: course_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_teacher_course_teacher
+            baseTableName: teacher_courses
+            baseColumnNames: teacher_id
+            referencedTableName: teachers
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addForeignKeyConstraint:
+            constraintName: fk_teacher_courses_course
+            baseTableName: teacher_courses
+            baseColumnNames: course_id
+            referencedTableName: courses
+            referencedColumnNames: id
+            onDelete: CASCADE
+        - addUniqueConstraint:
+            tableName: teacher_courses
+            columnNames: teacher_id, course_id
+            constraintName: uq_teacher_courses_teacher_courses

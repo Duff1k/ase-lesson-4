@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1140_1712_2025
+      author: David Sigalov
+      changes:
+        - createTable:
+            tableName: teachers
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: first_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: varchar(100)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: fk_teacher_user
+            baseTableName: teachers
+            baseColumnNames: user_id
+            referencedTableName: user_info
+            referencedColumnNames: id
+            onDelete: CASCADE

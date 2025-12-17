@@ -1,0 +1,26 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1100_1712_2025
+      author: David Sigalov
+      changes:
+        - createTable:
+            tableName: role_info
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: code
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
